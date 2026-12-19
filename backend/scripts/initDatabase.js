@@ -327,6 +327,15 @@ async function initDatabase() {
         name: 'Nominal Threshold Mandate',
         alignment: 'PHAX',
         effectType: 'Eradicate'
+      },
+
+      // Tier 1: SIGSEV — Amplify (lower-tier multiplier)
+      {
+        code: 'LYUE',
+        tier: 1,
+        alignment: 'SIGSEV',
+        discoveryMethod: 'Sensory',
+        effectType: 'Amplify'
       }
     ];
 
@@ -392,7 +401,11 @@ async function initDatabase() {
       { code: 'BXRJ', effect: 700, effectType: 'standard' },
 
       // NTMU effects (Tier 2 — Eradicate)
-      { code: 'NTMU', effect: -900, effectType: 'standard' }
+      { code: 'NTMU', effect: -900, effectType: 'standard' },
+
+      // LYUE effects (Tier 1 — Amplify 1.15x, applies to all universes).
+      // Below PRWC's 1.3x, the lowest amplifier until now.
+      { code: 'LYUE', effect: 1.15, effectType: 'amplify', targetMode: 'all' }
     ];
 
     for (const effectData of codeEffectsData) {
