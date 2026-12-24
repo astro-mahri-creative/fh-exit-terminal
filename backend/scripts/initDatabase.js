@@ -235,10 +235,10 @@ async function initDatabase() {
         effectType: 'Spread'
       },
 
-      // Tier 4: FHEELS
+      // Tier 2: FHEELS
       {
         code: 'SGMA',
-        tier: 4,
+        tier: 2,
         name: 'Sigma Infiltration',
         alignment: 'FHEELS',
         status: 'Phase 1',
@@ -333,6 +333,7 @@ async function initDatabase() {
       {
         code: 'LYUE',
         tier: 1,
+        name: 'Low Yield Undertone Echo',
         alignment: 'SIGSEV',
         discoveryMethod: 'Sensory',
         effectType: 'Amplify'
@@ -346,6 +347,26 @@ async function initDatabase() {
         alignment: 'PHAX',
         discoveryMethod: 'Screen',
         effectType: 'Eradicate'
+      },
+
+      // Tier 3: SIGSEV — Amplify
+      {
+        code: 'HCFY',
+        tier: 3,
+        name: 'Hyper Cranial Fractal Years',
+        description: '[REDACTED]',
+        alignment: 'SIGSEV',
+        effectType: 'Amplify'
+      },
+
+      // Tier 4: FHEELS — Spread + Amplify
+      {
+        code: 'FAES',
+        tier: 4,
+        name: 'Fabrication Escalation Sequence',
+        description: 'Injects fabricated cases into a dimension and amplifies all activity this cycle.',
+        alignment: 'FHEELS',
+        effectType: 'Spread + Amplify'
       }
     ];
 
@@ -357,15 +378,16 @@ async function initDatabase() {
 
     // Initialize Code Effects
     // Effect dimension (universe) assignments are TBD in the source catalog.
-    // Values are sourced directly from the Terminal Codes sheet.
+    // Values started from the Terminal Codes sheet; CERT, TPGM and SGMA were
+    // later retuned in production, and the seed follows production.
     // Update universe references once dimension mapping is finalized.
     console.log('Creating code effects...');
     const codeEffectsData = [
       // CERT effects (Tier 1 — Eradicate)
-      { code: 'CERT', effect: -400, effectType: 'standard' },
+      { code: 'CERT', effect: -1078, effectType: 'standard' },
 
       // TPGM effects (Tier 2 — Eradicate, two separate effects)
-      { code: 'TPGM', effect: -900, effectType: 'standard' },
+      { code: 'TPGM', effect: -1481, effectType: 'standard' },
       { code: 'TPGM', effect: -700, effectType: 'standard' },
 
       // MGCB effects (Tier 2 — Spread)
@@ -377,8 +399,8 @@ async function initDatabase() {
       // OPLT effects (Tier 4 — Spread)
       { code: 'OPLT', effect: 2500, effectType: 'standard' },
 
-      // SGMA effects (Tier 4 — Spread)
-      { code: 'SGMA', effect: 2200, effectType: 'standard' },
+      // SGMA effects (Tier 2 — Spread)
+      { code: 'SGMA', effect: 777, effectType: 'standard' },
 
       // RMPI effects (Tier 4 — Amplify 2.4x, applies to all universes)
       { code: 'RMPI', effect: 2.4, effectType: 'amplify', targetMode: 'all' },
@@ -418,7 +440,14 @@ async function initDatabase() {
       { code: 'LYUE', effect: 1.15, effectType: 'amplify', targetMode: 'all' },
 
       // TVOD effects (Tier 2 — Eradicate)
-      { code: 'TVOD', effect: -900, effectType: 'standard' }
+      { code: 'TVOD', effect: -900, effectType: 'standard' },
+
+      // HCFY effects (Tier 3 — Amplify 2.5x, applies to all universes)
+      { code: 'HCFY', effect: 2.5, effectType: 'amplify', targetMode: 'all' },
+
+      // FAES effects (Tier 4 — Spread, plus Amplify 1.2x on all universes)
+      { code: 'FAES', effect: 2000, effectType: 'standard' },
+      { code: 'FAES', effect: 1.2, effectType: 'amplify', targetMode: 'all' }
     ];
 
     for (const effectData of codeEffectsData) {
