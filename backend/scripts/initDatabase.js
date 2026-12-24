@@ -336,6 +336,16 @@ async function initDatabase() {
         alignment: 'SIGSEV',
         discoveryMethod: 'Sensory',
         effectType: 'Amplify'
+      },
+
+      // Tier 2: PHAX — Eradicate (revealed on the mouse's tongue in the mouse video)
+      {
+        code: 'TVOD',
+        tier: 2,
+        name: 'Tongue Visual Override Directive',
+        alignment: 'PHAX',
+        discoveryMethod: 'Screen',
+        effectType: 'Eradicate'
       }
     ];
 
@@ -405,7 +415,10 @@ async function initDatabase() {
 
       // LYUE effects (Tier 1 — Amplify 1.15x, applies to all universes).
       // Below PRWC's 1.3x, the lowest amplifier until now.
-      { code: 'LYUE', effect: 1.15, effectType: 'amplify', targetMode: 'all' }
+      { code: 'LYUE', effect: 1.15, effectType: 'amplify', targetMode: 'all' },
+
+      // TVOD effects (Tier 2 — Eradicate)
+      { code: 'TVOD', effect: -900, effectType: 'standard' }
     ];
 
     for (const effectData of codeEffectsData) {
