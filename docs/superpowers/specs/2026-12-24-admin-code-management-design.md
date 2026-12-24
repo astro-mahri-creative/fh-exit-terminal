@@ -99,6 +99,7 @@ Rules:
 - **Code combinations.** The Synergy Protocol rule lists codes by text (CERT, TPGM, MGCB). Such rules move to Code IDs so a text change cannot disable them.
 - **Visitors.** Someone who already used a code cannot use it again under its new text. A visitor in mid-session gets the code's effect as it stands when they transmit.
 - **Reused text.** Text retired by an update can be given to another code. The two stay separate by Code ID.
+- **Visitor records.** Impact reports and the visitor's own code list show the text they entered, not the code's newer text. Otherwise a report could reveal a live code.
 
 All of these rules are enforced on the server, not only in the forms.
 
@@ -108,7 +109,7 @@ All of these rules are enforced on the server, not only in the forms.
 - LOCK and UNLOCK both ask for the passcode. No passcode is needed to add or update an unlocked code.
 - The passcode is set in the backend's server settings on Render as `CODE_LOCK_PASSCODE`. It is never stored in the database, logged or sent to the browser.
 - If it is not set, locking and unlocking are unavailable and the panel says so. Existing locks stay in force.
-- After 5 wrong attempts in 15 minutes, further attempts are refused until that window passes.
+- After 5 wrong attempts in 15 minutes, further attempts are refused until that window passes. The count is shared across all admins, because they can see each other's user IDs. Someone else's wrong attempts can therefore delay Omari by up to 15 minutes.
 
 ## Discovery mismatch review
 
@@ -129,7 +130,7 @@ All of these rules are enforced on the server, not only in the forms.
 - Transmission counts use the faction recorded with the entry.
 - Older entries with no recorded faction use the faction in the code's version 1, which matches today's numbers.
 - Per-user counts of unique codes also use the Code ID, so a renamed code counts once.
-- Entries that match no known code keep only their text and are handled as they are today.
+- Entries that match no known code keep only their text. They are never credited to a code that later uses the same text.
 
 ## Existing data and rollout
 
